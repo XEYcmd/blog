@@ -14,7 +14,7 @@ export const friends: Friend[] = [
   {
     name: 'Aeroria',
     url: 'https://symetro.net/',
-    desc: 'AeriFox's Meadow',
+    desc: "AeriFox's Meadow",
   },
   {
     name: 'XXXUAN的小窝',
