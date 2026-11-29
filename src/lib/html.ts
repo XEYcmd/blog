@@ -22,11 +22,26 @@ export function head(opts: {
   article?: { published: Date; tags: string[]; lang: Lang };
   /** 是否禁止索引（404、分页等） */
   noindex?: boolean;
+  /** 该页面实际存在的语言版本；默认中英都有。单语页面只声明自己，避免指向 404。 */
+  alternateLangs?: Lang[];
   extra?: string;
 }): string {
   const { title, description, path, lang, type = 'website', article, noindex = false, extra = '' } = opts;
-  const other: Lang = lang === 'zh' ? 'en' : 'zh';
-  const otherPath = localize(path, other);
+  const available = opts.alternateLangs ?? LANGS;
+  const bare = stripLang(path);
+  const primary: Lang = available.includes('zh') ? 'zh' : (available[0] ?? lang);
+  const alternates =
+    available.length === 0
+      ? ''
+      : [
+          available.includes('zh')
+            ? `<link rel="alternate" hreflang="zh-CN" href="${esc(abs(localize(bare, 'zh')))}">`
+            : '',
+          available.includes('en') ? `<link rel="alternate" hreflang="en" href="${esc(abs(localize(bare, 'en')))}">` : '',
+          `<link rel="alternate" hreflang="x-default" href="${esc(abs(localize(bare, primary)))}">`,
+        ]
+          .filter(Boolean)
+          .join('\n');
   const fullTitle = title.includes(site.name) ? title : `${title} · ${site.name}`;
   const ogImage = abs(site.ogImage);
 
@@ -46,9 +61,7 @@ ${article.tags.map((tag) => `<meta property="article:tag" content="${esc(tag)}">
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow">'}
 <link rel="canonical" href="${esc(abs(path))}">
-<link rel="alternate" hreflang="${htmlLang(lang)}" href="${esc(abs(path))}">
-<link rel="alternate" hreflang="${htmlLang(other)}" href="${esc(abs(otherPath))}">
-<link rel="alternate" hreflang="x-default" href="${esc(abs(localize(path, 'zh')))}">
+${alternates}
 <meta name="theme-color" content="#120e24">
 <meta name="author" content="${esc(site.name)}">
 
@@ -80,7 +93,7 @@ ${extra}
 }
 
 /** 内页（文章/简介/404）通用的页头 */
-export function pageHeader(lang: Lang, path: string): string {
+export function pageHeader(lang: Lang, path: string, langSwitchTo?: string): string {
   const t = text[lang];
   const items = [
     { href: localize('/', lang), label: t.nav.home, match: '/' },
@@ -105,7 +118,7 @@ export function pageHeader(lang: Lang, path: string): string {
     <a class="brand" href="${u(localize('/', lang))}"><span class="brand__prompt" aria-hidden="true">&gt; </span>${esc(site.name)}</a>
     <nav class="site-nav" aria-label="${esc(t.navAria)}">
       ${links}
-      <button class="lang-toggle" type="button" data-lang-switch="${other}" data-target="${esc(u(switchLangPath(path, other)))}" aria-label="${esc(t.langLabel)}">${esc(t.langShort)}</button>
+      <button class="lang-toggle" type="button" data-lang-switch="${other}" data-target="${esc(u(langSwitchTo ?? switchLangPath(path, other)))}" aria-label="${esc(t.langLabel)}">${esc(t.langShort)}</button>
     </nav>
   </div>
 </header>
@@ -148,11 +161,13 @@ export function pageShell(opts: {
   type?: 'website' | 'article';
   article?: { published: Date; tags: string[]; lang: Lang };
   noindex?: boolean;
+  alternateLangs?: Lang[];
+  langSwitchTo?: string;
 }): string {
-  const { lang, path, title, description, content, type, article, noindex } = opts;
-  return `${head({ title, description, path, lang, type, article, noindex })}
+  const { lang, path, title, description, content, type, article, noindex, alternateLangs, langSwitchTo } = opts;
+  return `${head({ title, description, path, lang, type, article, noindex, alternateLangs })}
 <body class="inner">
-${pageHeader(lang, path)}
+${pageHeader(lang, path, langSwitchTo)}
 ${content}
 ${pageFooter(lang)}`;
 }

@@ -82,5 +82,13 @@ export function notFoundPage(opts: { lang: Lang; path: string }): string {
     <p>${esc(t.notFoundText)}</p>
     <a class="nf__back" href="${esc(u(localize('/', lang)))}">${esc(t.backHome)}</a>
   </section>`;
-  return pageShell({ lang, path, title: '404', description: t.notFoundText, content });
+  return pageShell({
+    lang,
+    path,
+    title: '404',
+    description: t.notFoundText,
+    content,
+    noindex: true,
+    alternateLangs: [],
+  });
 }

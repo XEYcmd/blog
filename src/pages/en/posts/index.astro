@@ -3,7 +3,11 @@ import Doc from '../../../components/Doc.astro';
 import { postsPage } from '../../../lib/list';
 import { loadPosts } from '../../../lib/data';
 
-const html = postsPage({ lang: 'en', path: '/en/posts/', posts: loadPosts() });
+const html = postsPage({
+  lang: 'en',
+  path: '/en/posts/',
+  posts: loadPosts().filter((post) => post.lang === 'en'),
+});
 ---
 
 <Doc html={html} />

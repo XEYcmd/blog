@@ -221,6 +221,45 @@ export function baikeUrl(item: AnimeItem): string {
   return `https://baike.baidu.com/search/word?word=${encodeURIComponent(item.name)}`;
 }
 
+/** 标签英文名（英文站展示用；筛选仍用中文 key） */
+export const animeTagEn: Record<string, string> = {
+  恋爱: 'Romance',
+  校园: 'School',
+  日常: 'Slice of Life',
+  奇幻: 'Fantasy',
+  搞笑: 'Comedy',
+  战斗: 'Battle',
+  治愈: 'Healing',
+  催泪: 'Tearjerker',
+  异世界: 'Isekai',
+  科幻: 'Sci-Fi',
+  机战: 'Mecha',
+  青春: 'Coming-of-Age',
+  音乐: 'Music',
+  后宫: 'Harem',
+  剧场版: 'Movie',
+  冒险: 'Adventure',
+  超能力: 'Superpowers',
+  运动: 'Sports',
+  百合: 'Yuri',
+  推理: 'Mystery',
+  悬疑: 'Suspense',
+  热血: 'Hot-Blooded',
+  其他: 'Other',
+  furry: 'Furry',
+  魔法少女: 'Magical Girl',
+  美食: 'Food',
+  恐怖: 'Horror',
+  穿越: 'Transmigration',
+  转生: 'Reincarnation',
+  竞技: 'Competition',
+  生存: 'Survival',
+  偶像: 'Idol',
+  动作: 'Action',
+  喜剧: 'Sitcom',
+  历史: 'History',
+};
+
 /** 所有标签（按常用度排序） */
 export function animeTags(): string[] {
   const counter = new Map<string, number>();

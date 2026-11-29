@@ -2,7 +2,7 @@
 import Doc from '../components/Doc.astro';
 import { animePage, animeScript } from '../lib/anime';
 
-const html = animePage({ lang: 'zh', path: '/anime/' }).replace('</body>', `${animeScript()}</body>`);
+const html = animePage({ lang: 'zh', path: '/anime/' }).replace('</body>', `${animeScript('zh')}</body>`);
 ---
 
 <Doc html={html} />

@@ -6,7 +6,7 @@ import { renderMarkdown } from '../lib/markdown';
 function buildFeed(lang: 'zh' | 'en'): string {
   const t = text[lang];
   const prefix = lang === 'zh' ? '' : '/en';
-  const posts = loadPosts();
+  const posts = loadPosts().filter((post) => post.lang === lang);
 
   const items = posts
     .map((post) => {

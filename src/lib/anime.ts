@@ -3,23 +3,27 @@ import { u } from './base';
 import { localize, text } from './data';
 import type { Lang } from './data';
 import { pageShell } from './html';
-import { animeList, animeTags, baikeUrl } from '../data/anime';
+import { animeList, animeTags, animeTagEn, baikeUrl } from '../data/anime';
 
 /** 每行显示的标签数上限（避免卡片过高） */
 const MAX_TAGS = 3;
 
-function renderItem(item: (typeof animeList)[number], index: number): string {
+/** 标签展示名：筛选用的 data-tag 始终保持中文 key */
+const tagLabel = (tag: string, lang: Lang): string => (lang === 'en' ? (animeTagEn[tag] ?? tag) : tag);
+
+function renderItem(item: (typeof animeList)[number], index: number, lang: Lang): string {
+  const t = text[lang];
   const tags = item.tags.slice(0, MAX_TAGS);
   const extra = item.tags.length > MAX_TAGS ? `<span class="anime__tag anime__tag--more">+${item.tags.length - MAX_TAGS}</span>` : '';
 
   return `<li class="anime__item" data-tags="${esc(item.tags.join(' '))}" data-name="${esc(item.name.toLowerCase())}">
     <span class="anime__index" aria-hidden="true">${String(index + 1).padStart(3, '0')}</span>
     <div class="anime__main">
-      <span class="anime__name">${esc(item.name)}</span>
-      <span class="anime__tags">${tags.map((t) => `<span class="anime__tag">${esc(t)}</span>`).join('')}${extra}</span>
+      <span class="anime__name"${lang === 'en' ? ' lang="zh-CN"' : ''}>${esc(item.name)}</span>
+      <span class="anime__tags">${tags.map((tag) => `<span class="anime__tag">${esc(tagLabel(tag, lang))}</span>`).join('')}${extra}</span>
     </div>
     <span class="anime__links">
-      <a class="anime__link anime__link--baike" href="${esc(baikeUrl(item))}" target="_blank" rel="noopener noreferrer" title="百度百科" aria-label="${esc(item.name)} · 百度百科">百科</a>
+      <a class="anime__link anime__link--baike" href="${esc(baikeUrl(item))}" target="_blank" rel="noopener noreferrer" title="${esc(t.animeBaikeTitle)}" aria-label="${esc(item.name)} · ${esc(t.animeBaikeTitle)}">${esc(t.animeBaike)}</a>
     </span>
   </li>`;
 }
@@ -29,7 +33,7 @@ export function animePage(opts: { lang: Lang; path: string }): string {
   const t = text[lang];
   const tags = animeTags();
 
-  const items = animeList.map((item, i) => renderItem(item, i)).join('\n');
+  const items = animeList.map((item, i) => renderItem(item, i, lang)).join('\n');
 
   const content = `<section class="container anime">
     <header class="anime__head">
@@ -49,7 +53,7 @@ export function animePage(opts: { lang: Lang; path: string }): string {
 
     <div class="anime__filters" role="group" aria-label="${esc(t.animeFilterLabel)}">
       <button class="anime__chip is-active" type="button" data-tag="">${esc(t.animeAll)}</button>
-      ${tags.map((tag) => `<button class="anime__chip" type="button" data-tag="${esc(tag)}">${esc(tag)}</button>`).join('')}
+      ${tags.map((tag) => `<button class="anime__chip" type="button" data-tag="${esc(tag)}">${esc(tagLabel(tag, lang))}</button>`).join('')}
     </div>
 
     <ul class="anime__list" id="anime-list">
@@ -60,7 +64,7 @@ export function animePage(opts: { lang: Lang; path: string }): string {
 
     <p class="anime__note">
       ${esc(t.animeNote)}
-      <a href="https://baike.baidu.com/" target="_blank" rel="noopener noreferrer">百度百科</a>
+      <a href="https://baike.baidu.com/" target="_blank" rel="noopener noreferrer">${esc(t.animeBaikeTitle)}</a>${t.animeNameNote ? ` · ${esc(t.animeNameNote)}` : ''}
     </p>
   </section>`;
 
@@ -74,7 +78,8 @@ export function animePage(opts: { lang: Lang; path: string }): string {
 }
 
 /** 筛选脚本：搜索 + 标签过滤，纯前端，不依赖框架 */
-export function animeScript(): string {
+export function animeScript(lang: Lang): string {
+  const showing = lang === 'zh' ? '显示 ' : 'Showing ';
   return `<script>
 (function () {
   var list = document.getElementById('anime-list');
@@ -99,7 +104,7 @@ export function animeScript(): string {
       if (show) shown++;
     });
     if (empty) empty.hidden = shown !== 0;
-    if (hint) hint.textContent = '显示 ' + shown + ' / ' + items.length;
+    if (hint) hint.textContent = ${JSON.stringify(showing)} + shown + ' / ' + items.length;
   }
 
   chips.forEach(function (chip) {

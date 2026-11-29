@@ -15,6 +15,7 @@ const fmt = (d: Date, lang: Lang) =>
 function buildTeaser(lang: Lang): HomeTeaser {
   const t = text[lang];
   const posts = loadPosts()
+    .filter((post) => post.lang === lang)
     .slice(0, 3)
     .map((post) => ({
       id: post.id,

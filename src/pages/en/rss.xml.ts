@@ -5,7 +5,7 @@ import { renderMarkdown } from '../../lib/markdown';
 /** 英文 RSS feed */
 export const GET: APIRoute = () => {
   const t = text.en;
-  const posts = loadPosts();
+  const posts = loadPosts().filter((post) => post.lang === 'en');
 
   const items = posts
     .map((post) => {
