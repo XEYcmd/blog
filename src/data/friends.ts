@@ -12,9 +12,9 @@ export type Friend = {
 
 export const friends: Friend[] = [
   {
-    name: 'AeriFoxの小窝',
+    name: 'Aeroria',
     url: 'https://symetro.net/',
-    desc: '这是AeriFoxの小窝，仍在开发！',
+    desc: 'AeriFox's Meadow',
   },
   {
     name: 'XXXUAN的小窝',
