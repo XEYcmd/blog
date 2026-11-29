@@ -360,11 +360,15 @@ export function parseFrontmatter(source: string): { data: Record<string, unknown
   return { data, body: source.slice(match[0].length) };
 }
 
+/** 英文译名：同一篇文章的英文版写成 `<id>.en.md` */
+const POST_EN = /\.en\.md$/;
+
 export function loadPosts(dir = 'content/posts'): Post[] {
   if (!existsSync(dir)) return [];
   const files = readdirSync(dir).filter((f) => f.endsWith('.md') && statSync(join(dir, f)).isFile());
   const posts: Post[] = files.map((file) => {
-    const id = file.replace(/\.md$/, '');
+    const isEn = POST_EN.test(file);
+    const id = file.replace(POST_EN, '').replace(/\.md$/, '');
     const { data, body } = parseFrontmatter(readFileSync(join(dir, file), 'utf8'));
     const dateValue = data.date;
     const date = dateValue instanceof Date ? dateValue : new Date(String(dateValue ?? ''));
@@ -372,7 +376,7 @@ export function loadPosts(dir = 'content/posts'): Post[] {
       id,
       title: String(data.title ?? id),
       date: Number.isNaN(date.getTime()) ? new Date(0) : date,
-      lang: data.lang === 'en' ? 'en' : 'zh',
+      lang: isEn ? 'en' : data.lang === 'en' ? 'en' : 'zh',
       summary: String(data.summary ?? ''),
       tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
       draft: data.draft === true,

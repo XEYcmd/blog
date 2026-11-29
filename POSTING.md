@@ -34,6 +34,28 @@ tags: [标签A, 标签B]
 | `tags` | ❌ | 标签数组 |
 | `draft` | ❌ | 设为 `true` 时构建会跳过这篇文章 |
 
+## 2.1 英文版（可选）
+
+中文文章 `my-post.md` 的英文翻译写成 **`my-post.en.md`**，放在同一目录：
+
+```md
+---
+title: My Post
+date: 2026-10-24
+lang: en
+summary: One-line summary in English.
+tags: [Tag A, Tag B]
+---
+```
+
+两篇 id 相同，会自动配对：
+
+- 中文：`/posts/my-post/`
+- 英文：`/en/posts/my-post/`
+- 两页 hreflang 互指，语言切换按钮直接跳到对应版本
+
+没有 `.en.md` 时，英文站不会出现这篇文章，也不会生成虚构的英文页。
+
 ## 3. 正文写法
 
 支持这些 Markdown 语法：

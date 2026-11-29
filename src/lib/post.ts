@@ -25,6 +25,11 @@ export function postPage(opts: {
   const plain = post.body.replace(/```[\s\S]*?```/g, ' ').replace(/\s+/g, '');
   const minutes = Math.max(1, Math.round(plain.length / 400));
 
+  const other: Lang = lang === 'zh' ? 'en' : 'zh';
+  // 同一 id 的其它语言版本（例如 foo.md + foo.en.md）
+  const langs = [...new Set(all.filter((p) => p.id === post.id).map((p) => p.lang))];
+  const hasOther = langs.includes(other);
+
   const others = all.filter((p) => p.id !== post.id && p.lang === post.lang);
   const newer = others.filter((p) => p.date > post.date).sort((a, b) => a.date.getTime() - b.date.getTime())[0];
   const older = others.filter((p) => p.date < post.date).sort((a, b) => b.date.getTime() - a.date.getTime())[0];
@@ -96,7 +101,7 @@ export function postPage(opts: {
     content,
     type: 'article',
     article: { published: post.date, tags: post.tags, lang: post.lang },
-    alternateLangs: [post.lang],
-    langSwitchTo: localize('/posts/', lang === 'zh' ? 'en' : 'zh'),
+    alternateLangs: langs,
+    langSwitchTo: hasOther ? localize(`/posts/${post.id}/`, other) : localize('/posts/', other),
   });
 }
