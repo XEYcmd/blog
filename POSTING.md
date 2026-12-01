@@ -4,10 +4,12 @@
 
 ## 1. 新建文件
 
-在 `content/posts/` 下新建 `你的文章名.md`，**文件名就是 URL**：
+在 `content/posts/` 下新建 `你的文章名.zh.md`，**去掉语言后缀就是 URL**：
 
-- `content/posts/hello-world.md` → `https://xeycmd.ccwu.cc/posts/hello-world/`
+- `content/posts/hello-world.zh.md` → `https://xeycmd.ccwu.cc/posts/hello-world/`
+- 英文版写成 `hello-world.en.md` → `https://xeycmd.ccwu.cc/en/posts/hello-world/`
 - 建议用英文小写 + 连字符，避免中文和空格带来的编码问题
+- 不写语言后缀的 `hello-world.md` 仍然兼容，按 frontmatter 的 `lang` 判断
 
 ## 2. 写 frontmatter
 
@@ -36,7 +38,7 @@ tags: [标签A, 标签B]
 
 ## 2.1 英文版（可选）
 
-中文文章 `my-post.md` 的英文翻译写成 **`my-post.en.md`**，放在同一目录：
+中文文章 `my-post.zh.md` 的英文翻译写成 **`my-post.en.md`**，放在同一目录：
 
 ```md
 ---
@@ -95,7 +97,7 @@ console.log('hi');
 ## 4. 发布
 
 ```bash
-git add content/posts/你的文章名.md
+git add content/posts/你的文章名.zh.md content/posts/你的文章名.en.md
 git commit -m "post: 文章标题"
 git push
 ```
