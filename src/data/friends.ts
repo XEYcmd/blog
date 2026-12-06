@@ -36,17 +36,21 @@ export const friends: Friend[] = [
   },
   {
     name: 'lsfdc的小窝',
+    nameEn: "lsfdc's Nest",
     url: 'https://www.lsfstudio.top/',
     desc: '本网站由张子安07和张子安δ赞助播出，你可以搁里边注册账号发文章，我忘宣传了。',
+    descEn: 'Sponsored by Zhang Zian 07 and Zhang Zian δ — you can sign up and publish articles there. I just forgot to promote it.',
   },
   {
     name: 'MukdenCraft',
     url: 'https://mukdencraft.top/mc/',
     desc: '处取意奉天旧城的Minecraft工坊，供生存、营造与闲游。',
+    descEn: 'A Minecraft workshop named after the old city of Fengtian, for survival, building and wandering.',
   },
   {
     name: 'NB-TTS Studio',
     url: 'https://api.lsfstudio.top:65535/nbtts/webui',
     desc: '牛逼的中文语音合成。由张子安δ主导，张子安δ和07搭建。彭罗斯阶梯和一代目的力作。',
+    descEn: 'A powerful Chinese text-to-speech service led by Zhang Zian δ and built by Zhang Zian δ and 07 — a joint work with Penrose Stairs and First Generation.',
   },
 ];
