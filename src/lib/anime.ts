@@ -16,6 +16,12 @@ const tagLabel = (tag: string, lang: Lang): string => (lang === 'en' ? (animeTag
 const nameLabel = (item: (typeof animeList)[number], lang: Lang): string =>
   lang === 'en' ? (animeNameEn[item.name] ?? item.name) : item.name;
 
+/** 外部资料页：中文站用百度百科，英文站用 AniList 搜索 */
+const refUrl = (item: (typeof animeList)[number], lang: Lang): string =>
+  lang === 'en'
+    ? `https://anilist.co/search/anime?search=${encodeURIComponent(nameLabel(item, lang))}`
+    : baikeUrl(item);
+
 function renderItem(item: (typeof animeList)[number], index: number, lang: Lang): string {
   const t = text[lang];
   const tags = item.tags.slice(0, MAX_TAGS);
@@ -35,7 +41,7 @@ function renderItem(item: (typeof animeList)[number], index: number, lang: Lang)
       <span class="anime__tags">${tags.map((tag) => `<span class="anime__tag">${esc(tagLabel(tag, lang))}</span>`).join('')}${extra}</span>
     </div>
     <span class="anime__links">
-      <a class="anime__link anime__link--baike" href="${esc(baikeUrl(item))}" target="_blank" rel="noopener noreferrer" title="${esc(t.animeBaikeTitle)}" aria-label="${esc(displayName)} · ${esc(t.animeBaikeTitle)}">${esc(t.animeBaike)}</a>
+      <a class="anime__link anime__link--baike" href="${esc(refUrl(item, lang))}" target="_blank" rel="noopener noreferrer" title="${esc(t.animeBaikeTitle)}" aria-label="${esc(displayName)} · ${esc(t.animeBaikeTitle)}">${esc(t.animeBaike)}</a>
     </span>
   </li>`;
 }
@@ -76,7 +82,7 @@ export function animePage(opts: { lang: Lang; path: string }): string {
 
     <p class="anime__note">
       ${esc(t.animeNote)}
-      <a href="https://baike.baidu.com/" target="_blank" rel="noopener noreferrer">${esc(t.animeBaikeTitle)}</a>${t.animeNameNote ? ` · ${esc(t.animeNameNote)}` : ''}
+      <a href="${lang === 'en' ? 'https://anilist.co/' : 'https://baike.baidu.com/'}" target="_blank" rel="noopener noreferrer">${esc(t.animeBaikeTitle)}</a>${t.animeNameNote ? ` · ${esc(t.animeNameNote)}` : ''}
     </p>
   </section>`;
 

@@ -332,9 +332,10 @@
 
   /* 手机上点按区域更大 */
   .anime__link {
-    width: 2.5rem;
+    width: auto;
+    min-width: 2.5rem;
     height: 2.2rem;
-    padding: 0 0.2rem;
+    padding: 0 0.45rem;
     font-size: 0.78rem;
   }
 }

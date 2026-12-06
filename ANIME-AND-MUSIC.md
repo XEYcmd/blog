@@ -31,12 +31,12 @@ node scripts/apply-fixes27.mjs  # 人工修正 27 条 + 按百科官方名改名
 ANIME_SOURCE=/path/to/works.json node scripts/build-anime.mjs
 ```
 
-### 百科链接
+### 资料链接
 
-每部作品只有一个链接：**百科** → 百度百科。
+每部作品只有一个链接：
 
-优先用 `baikePath` 精确路径（形如 `/item/冰菓/5650507`，带数字 ID，避免落到消歧义页）；
-没有 `baikePath` 的条目回退到站内搜索页。
+- 中文页：**百科** → 百度百科，优先用 `baikePath` 精确路径（形如 `/item/冰菓/5650507`，带数字 ID，避免落到消歧义页）；没有 `baikePath` 的条目回退到站内搜索页
+- 英文页：**AniList** → AniList 搜索页（用英文名搜索），不再链到中文百科
 
 想手工指定某部的条目，改 `scripts/apply-fixes27.mjs` 里的 `FIXES` 对象（按序号）
 或 `RENAMES` 对象（按原名改官方名），然后重跑后两步。
