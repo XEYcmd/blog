@@ -4,6 +4,7 @@ import { localize, text } from './data';
 import type { Lang } from './data';
 import { pageShell } from './html';
 import { animeList, animeTags, animeTagEn, baikeUrl } from '../data/anime';
+import { animeNameEn } from '../data/anime-en';
 
 /** 每行显示的标签数上限（避免卡片过高） */
 const MAX_TAGS = 3;
@@ -11,19 +12,30 @@ const MAX_TAGS = 3;
 /** 标签展示名：筛选用的 data-tag 始终保持中文 key */
 const tagLabel = (tag: string, lang: Lang): string => (lang === 'en' ? (animeTagEn[tag] ?? tag) : tag);
 
+/** 番剧展示名：英文页用英文名，缺译名时回退中文原名 */
+const nameLabel = (item: (typeof animeList)[number], lang: Lang): string =>
+  lang === 'en' ? (animeNameEn[item.name] ?? item.name) : item.name;
+
 function renderItem(item: (typeof animeList)[number], index: number, lang: Lang): string {
   const t = text[lang];
   const tags = item.tags.slice(0, MAX_TAGS);
   const extra = item.tags.length > MAX_TAGS ? `<span class="anime__tag anime__tag--more">+${item.tags.length - MAX_TAGS}</span>` : '';
+  const displayName = nameLabel(item, lang);
+  // 搜索同时匹配中英文名，英文页输入中文也能搜到
+  const searchName = `${item.name} ${displayName}`.toLowerCase();
+  const nameAttrs =
+    lang === 'en' && displayName !== item.name
+      ? ` title="${esc(item.name)}" aria-label="${esc(displayName)} (${esc(item.name)})"`
+      : '';
 
-  return `<li class="anime__item" data-tags="${esc(item.tags.join(' '))}" data-name="${esc(item.name.toLowerCase())}">
+  return `<li class="anime__item" data-tags="${esc(item.tags.join(' '))}" data-name="${esc(searchName)}">
     <span class="anime__index" aria-hidden="true">${String(index + 1).padStart(3, '0')}</span>
     <div class="anime__main">
-      <span class="anime__name"${lang === 'en' ? ' lang="zh-CN"' : ''}>${esc(item.name)}</span>
+      <span class="anime__name"${nameAttrs}>${esc(displayName)}</span>
       <span class="anime__tags">${tags.map((tag) => `<span class="anime__tag">${esc(tagLabel(tag, lang))}</span>`).join('')}${extra}</span>
     </div>
     <span class="anime__links">
-      <a class="anime__link anime__link--baike" href="${esc(baikeUrl(item))}" target="_blank" rel="noopener noreferrer" title="${esc(t.animeBaikeTitle)}" aria-label="${esc(item.name)} · ${esc(t.animeBaikeTitle)}">${esc(t.animeBaike)}</a>
+      <a class="anime__link anime__link--baike" href="${esc(baikeUrl(item))}" target="_blank" rel="noopener noreferrer" title="${esc(t.animeBaikeTitle)}" aria-label="${esc(displayName)} · ${esc(t.animeBaikeTitle)}">${esc(t.animeBaike)}</a>
     </span>
   </li>`;
 }
@@ -35,7 +47,7 @@ export function animePage(opts: { lang: Lang; path: string }): string {
 
   const items = animeList.map((item, i) => renderItem(item, i, lang)).join('\n');
 
-  const content = `<section class="container anime">
+  const content = `<section class="container anime${lang === 'en' ? ' anime--en' : ''}">
     <header class="anime__head">
       <h1>${esc(t.animeTitle)}</h1>
       <p>${esc(t.animeSubtitle)}</p>

@@ -19,26 +19,28 @@ export function friendsPage(opts: { lang: Lang; path: string }): string {
 
   const cards = friends.length
     ? `<div class="friends__grid">${friends
-        .map(
-          (f) => `<article class="friend-card glass">
+        .map((f) => {
+          const name = lang === 'en' ? (f.nameEn ?? f.name) : f.name;
+          const desc = lang === 'en' ? (f.descEn ?? f.desc) : f.desc;
+          return `<article class="friend-card glass">
         <header class="friend-card__head">
           <div class="friend-card__title">
-            <h3 class="friend-card__name">${esc(f.name)}</h3>
+            <h3 class="friend-card__name">${esc(name)}</h3>
             <span class="friend-card__host">${esc(hostOf(f.url))}</span>
           </div>
         </header>
-        ${f.desc ? `<p class="friend-card__desc">${esc(f.desc)}</p>` : ''}
+        ${desc ? `<p class="friend-card__desc">${esc(desc)}</p>` : ''}
         <div class="friend-card__actions">
           <a class="friend-card__visit" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">
             ${esc(t.friendsVisit)}
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
           </a>
-          <button class="friend-card__copy" type="button" data-copy="${esc(f.url)}" aria-label="${esc(t.friendsCopy)}: ${esc(f.name)}" title="${esc(t.friendsCopy)}">
+          <button class="friend-card__copy" type="button" data-copy="${esc(f.url)}" aria-label="${esc(t.friendsCopy)}: ${esc(name)}" title="${esc(t.friendsCopy)}">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </button>
         </div>
-      </article>`,
-        )
+      </article>`;
+        })
         .join('\n')}</div>`
     : `<p class="friends__empty glass">${esc(t.friendsEmpty)}</p>`;
 

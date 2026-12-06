@@ -1,30 +1,38 @@
 /**
  * 友情链接。
  *
- * 每项：{ name: 站点名, url: 地址, desc: 一句话描述（可选） }
- * 加友链直接往数组里加一条即可。
+ * 每项：{ name: 站点名, nameEn: 英文名（可选）, url: 地址,
+ *        desc: 一句话描述（可选）, descEn: 英文描述（可选） }
+ * 加友链直接往数组里加一条即可。英文站优先用 nameEn / descEn。
  */
 export type Friend = {
   name: string;
+  nameEn?: string;
   url: string;
   desc?: string;
+  descEn?: string;
 };
 
 export const friends: Friend[] = [
   {
     name: 'Aeroria',
+    nameEn: 'Aeroria',
     url: 'https://symetro.net/',
     desc: "AeriFox's Meadow",
+    descEn: "AeriFox's Meadow",
   },
   {
     name: 'XXXUAN的小窝',
+    nameEn: "XXXUAN's Nest",
     url: 'https://xxxuan-nxd.github.io/',
     desc: 'XXXUAN的赛博小窝！',
+    descEn: "XXXUAN's cyber den!",
   },
   {
     name: 'TwinConnectMonai',
     url: 'https://sbu.monai.ccwu.cc/',
     desc: '一个好用的国模逆向',
+    descEn: 'A handy domestic LLM reverse-engineering service',
   },
   {
     name: 'lsfdc的小窝',

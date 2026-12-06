@@ -142,7 +142,7 @@ export const text = {
     animeNote: 'Wiki links: ',
     animeBaike: 'Baike',
     animeBaikeTitle: 'Baidu Baike',
-    animeNameNote: 'Titles are shown in their Chinese release names.',
+    animeNameNote: 'Hover a title to see its Chinese release name.',
     playerTitle: 'Music',
     playerEmpty: 'No tracks yet. Drop audio into public/music/ and register it in src/data/music.ts.',
     playerOpen: 'Open player',

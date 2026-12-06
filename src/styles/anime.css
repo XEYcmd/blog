@@ -184,6 +184,13 @@
   white-space: nowrap;
 }
 
+/* 英文名通常更长，允许换行，避免被省略号截断 */
+.anime--en .anime__name {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
 .anime__tags {
   display: flex;
   flex-wrap: wrap;
