@@ -16,10 +16,13 @@ const tagLabel = (tag: string, lang: Lang): string => (lang === 'en' ? (animeTag
 const nameLabel = (item: (typeof animeList)[number], lang: Lang): string =>
   lang === 'en' ? (animeNameEn[item.name] ?? item.name) : item.name;
 
+/** AniList 上只有漫画条目、没有动画条目的作品 */
+const ANILIST_MANGA_ONLY = new Set(['炎拳']);
+
 /** 外部资料页：中文站用百度百科，英文站用 AniList 搜索 */
 const refUrl = (item: (typeof animeList)[number], lang: Lang): string =>
   lang === 'en'
-    ? `https://anilist.co/search/anime?search=${encodeURIComponent(nameLabel(item, lang))}`
+    ? `https://anilist.co/search/${ANILIST_MANGA_ONLY.has(item.name) ? 'manga' : 'anime'}?search=${encodeURIComponent(nameLabel(item, lang))}`
     : baikeUrl(item);
 
 function renderItem(item: (typeof animeList)[number], index: number, lang: Lang): string {
