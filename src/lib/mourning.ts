@@ -105,7 +105,7 @@ body.has-mourning-modal { overflow: hidden; }
     }
   });
 
-  requestAnimationFrame(open);
+  open();
 })();
 </script>`;
 }
