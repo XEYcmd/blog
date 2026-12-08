@@ -17,10 +17,10 @@ export function mourningModal(lang: Lang): string {
   const body = isEn
     ? `<p>This site is temporarily in grayscale to mourn the passing of Jun Maeda.</p>
       <p><em>Clannad</em>, <em>Angel Beats!</em>, <em>Charlotte</em>… Through his stories and music, he walked with so many of us through youth and farewell.</p>
-      <p>Thank you for everything you left behind.</p>`
+      <p>Good night, Jun Maeda, the Demon King — this time, there is no Light Orb.</p>`
     : `<p>本站暂时转为黑白，悼念麻枝准老师。</p>
       <p>《Clannad》《Angel Beats!》《Charlotte》……他用故事与音乐，陪许多人走过青春和告别。</p>
-      <p>谢谢你留下的一切。</p>`;
+      <p>晚安，大魔王麻枝准，这一次没有光玉。</p>`;
 
   return `<style>
 html.is-mourning { filter: grayscale(1); }
