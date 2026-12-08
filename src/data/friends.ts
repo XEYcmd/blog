@@ -22,11 +22,11 @@ export const friends: Friend[] = [
     descEn: "AeriFox's Meadow",
   },
   {
-    name: 'XXXUAN的小窝',
-    nameEn: "XXXUAN's Nest",
+    name: 'XXXUAN-Archive',
+    nameEn: 'XXXUAN-Archive',
     url: 'https://xxxuan-nxd.github.io/',
-    desc: 'XXXUAN的赛博小窝！',
-    descEn: "XXXUAN's cyber den!",
+    desc: '个性-EX试图以技术-F实现想法-S',
+    descEn: 'Personality-EX tries to realize ideas-S through technology-F',
   },
   {
     name: 'TwinConnectMonai',
