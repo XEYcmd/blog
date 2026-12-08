@@ -12,15 +12,17 @@ const { html } = Astro.props;
 const headMatch = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i);
 const bodyMatch = html.match(/<body([^>]*)>([\s\S]*?)<\/body>/i);
 const langMatch = html.match(/<html[^>]*\slang="([^"]*)"/i);
+const htmlClassMatch = html.match(/<html[^>]*\sclass="([^"]*)"/i);
 const classMatch = bodyMatch ? bodyMatch[1].match(/class="([^"]*)"/) : null;
 
 const headInner = headMatch ? headMatch[1] : '';
 const bodyInner = bodyMatch ? bodyMatch[2] : '';
 const lang = langMatch ? langMatch[1] : 'zh-CN';
+const htmlClass = htmlClassMatch ? htmlClassMatch[1] : '';
 const bodyClass = classMatch ? classMatch[1] : '';
 ---
 
-<html lang={lang}>
+<html lang={lang} class={htmlClass || undefined}>
   <head set:html={headInner} />
   <body class={bodyClass} set:html={bodyInner} />
 </html>

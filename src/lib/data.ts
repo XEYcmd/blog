@@ -10,6 +10,12 @@ export const LANGS: Lang[] = ['zh', 'en'];
 
 export const htmlLang = (lang: Lang) => (lang === 'zh' ? 'zh-CN' : 'en');
 
+/**
+ * 全站悼念模式：true 时整站变为黑白。
+ * 2026-12-08 悼念麻枝准，临时开启；悼念结束后改回 false 即可。
+ */
+export const MOURNING = true;
+
 /** 站点信息：url 跟随实际部署域名（自定义域 / github.io）自动变化 */
 export const site = {
   url: SITE_URL,

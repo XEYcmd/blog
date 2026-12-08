@@ -35,6 +35,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* 临时悼念模式：整站黑白。关闭时把 src/lib/data.ts 的 MOURNING 改回 false */
+html.is-mourning {
+  filter: grayscale(1);
+}
+
 body {
   margin: 0;
   min-height: 100svh;

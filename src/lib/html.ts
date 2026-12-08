@@ -1,5 +1,5 @@
 import { esc, STYLE_LINKS } from './esc';
-import { htmlLang, LANGS, localize, site, stripLang, switchLangPath, text } from './data';
+import { htmlLang, LANGS, localize, MOURNING, site, stripLang, switchLangPath, text } from './data';
 import type { Lang } from './data';
 import { u, SITE_URL } from './base';
 import { globalScript } from './scripts';
@@ -53,7 +53,7 @@ ${article.tags.map((tag) => `<meta property="article:tag" content="${esc(tag)}">
     : '';
 
   return `<!doctype html>
-<html lang="${htmlLang(lang)}">
+<html lang="${htmlLang(lang)}"${MOURNING ? ' class="is-mourning"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
