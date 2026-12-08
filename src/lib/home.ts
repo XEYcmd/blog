@@ -5,6 +5,7 @@ import { head } from './html';
 import { u } from './base';
 import { musicPlayer, musicScript } from './player';
 import { footerQuote } from './quotes';
+import { mourningModal } from './mourning';
 import { friends } from '../data/friends';
 
 const ICONS: Record<string, string> = {
@@ -184,6 +185,7 @@ document.querySelectorAll('[data-lang-switch]').forEach(function (btn) {
 ${globalScript}
 ${musicScript()}
 ${script}
+${mourningModal(lang)}
 </body>
 </html>`;
 }

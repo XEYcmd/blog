@@ -5,6 +5,7 @@ import { u, SITE_URL } from './base';
 import { globalScript } from './scripts';
 import { footerQuote } from './quotes';
 import { musicPlayer, musicScript } from './player';
+import { mourningModal } from './mourning';
 
 /** 逻辑路径 → 站点绝对 URL（含基路径） */
 export const abs = (path: string): string => new URL(u(path), SITE_URL).href;
@@ -148,6 +149,7 @@ document.querySelectorAll('[data-lang-switch]').forEach(function (btn) {
 </script>
 ${musicScript()}
 ${globalScript()}
+${mourningModal(lang)}
 </body>
 </html>`;
 }
